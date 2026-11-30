@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { FC } from "react"
 import Breadcrumbs from "components/Breadcrumbs"
-import DisplayAd from "components/DisplayAd"
+import DisplayAd, { InArticleAd } from "components/DisplayAd"
 import { Badge, Card } from "components/elements/layout"
 import {
   formatDate,
@@ -358,6 +358,8 @@ const ClaimDetailPage: FC<Props> = async ({ params }) => {
         <h2 style={sectionTitleStyle}>サマリー</h2>
         <p style={{ color: "#c5bfba", fontSize: "1rem", lineHeight: 1.8 }}>{claim.summary}</p>
       </section>
+
+      <InArticleAd />
 
       <section style={sectionStyle}>
         <h2 style={sectionTitleStyle}>解説</h2>

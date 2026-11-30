@@ -9,7 +9,11 @@ declare global {
   }
 }
 
-const AdSlot: FC = () => {
+type AdProps = Record<`data-${string}`, string> & {
+  style?: React.CSSProperties
+}
+
+const AdSlot: FC<AdProps> = ({ style, ...data }) => {
   useEffect(() => {
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
@@ -20,10 +24,8 @@ const AdSlot: FC = () => {
     <ins
       className="adsbygoogle"
       data-ad-client="ca-pub-6542845006087970"
-      data-ad-format="auto"
-      data-ad-slot="4829146611"
-      data-full-width-responsive="true"
-      style={{ display: "block" }}
+      {...data}
+      style={{ display: "block", ...style }}
     />
   )
 }
@@ -32,7 +34,29 @@ const AdSlot: FC = () => {
 const DisplayAd: FC = () => {
   const pathname = usePathname()
   if (process.env.NODE_ENV !== "production") return null
-  return <AdSlot key={pathname} />
+  return (
+    <AdSlot
+      key={pathname}
+      data-ad-format="auto"
+      data-ad-slot="4829146611"
+      data-full-width-responsive="true"
+    />
+  )
+}
+
+// 記事内広告
+export const InArticleAd: FC = () => {
+  const pathname = usePathname()
+  if (process.env.NODE_ENV !== "production") return null
+  return (
+    <AdSlot
+      key={pathname}
+      data-ad-format="fluid"
+      data-ad-layout="in-article"
+      data-ad-slot="4625326006"
+      style={{ textAlign: "center" }}
+    />
+  )
 }
 
 export default DisplayAd
